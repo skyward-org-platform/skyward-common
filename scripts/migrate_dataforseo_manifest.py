@@ -429,6 +429,15 @@ DATAFORSEO_LABS_SEARCH_INTENT_COLS = """\
   language_code STRING OPTIONS(description="ISO language code the classification was run against. Endpoint is language-only — there is no location_code.")
 """
 
+DATAFORSEO_LABS_BULK_TRAFFIC_ESTIMATION_COLS = """\
+  target STRING OPTIONS(description="Domain as sent to DataForSEO (lowercased, no scheme)."),
+  location_code INT64 OPTIONS(description="DataForSEO location code (e.g., 2840 = United States)."),
+  language_code STRING OPTIONS(description="Language code (e.g., en)."),
+  organic_etv FLOAT64 OPTIONS(description="Estimated monthly organic traffic volume (metrics.organic.etv). 0 when DataForSEO holds no organic data for the domain."),
+  organic_count INT64 OPTIONS(description="Number of organic keywords the domain ranks for (metrics.organic.count)."),
+  organic_estimated_paid_traffic_cost FLOAT64 OPTIONS(description="Estimated USD cost to buy the domain's organic traffic as paid ads.")
+"""
+
 DATAFORSEO_LABS_DOMAIN_RANK_OVERVIEW_COLS = """\
   target STRING OPTIONS(description="Target domain as sent to DataForSEO (no scheme, no 'www.')."),
   location_code INT64 OPTIONS(description="DataForSEO location code (e.g., 2840 = United States)."),
@@ -660,6 +669,12 @@ MIGRATIONS: list[Migration] = [
         old_name=None,
         new_name="dataforseo_labs-google-domain_rank_overview",
         new_schema=METADATA_BLOCK_SQL + DATAFORSEO_LABS_DOMAIN_RANK_OVERVIEW_COLS,
+    ),
+    Migration(
+        # New table (Phase 5 quality-link rule); no old_name.
+        old_name=None,
+        new_name="dataforseo_labs-google-bulk_traffic_estimation",
+        new_schema=METADATA_BLOCK_SQL + DATAFORSEO_LABS_BULK_TRAFFIC_ESTIMATION_COLS,
     ),
     Migration(
         old_name="keyword_data-google_ads-search_volume",

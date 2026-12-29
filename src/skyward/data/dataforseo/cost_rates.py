@@ -56,6 +56,8 @@ DEFAULT_RATES: tuple[Rate, ...] = (
     _backlinks("backlinks_history", 1),
     _backlinks("backlinks_referring_domains", 1000),
     _backlinks("backlinks_summary", 1),
+    Rate("dataforseo_labs_google_bulk_traffic_estimation", "live", 0.012, 0.00012, "result_row",
+         250, LABS_URL, notes="Per task plus per target; batches of 250 (1,000 was refused)."),
     _labs("dataforseo_labs_google_domain_rank_overview", 1),
     _labs("dataforseo_labs_google_keyword_overview", 700),
     _labs("dataforseo_labs_google_keyword_suggestions", 1000),

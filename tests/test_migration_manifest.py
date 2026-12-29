@@ -3,8 +3,8 @@
 from scripts.migrate_dataforseo_manifest import MIGRATIONS, Migration
 
 
-def test_manifest_has_15_entries():
-    assert len(MIGRATIONS) == 15
+def test_manifest_has_16_entries():
+    assert len(MIGRATIONS) == 16
 
 
 def test_new_names_match_canonical_format():
@@ -22,6 +22,7 @@ def test_new_names_match_canonical_format():
         "dataforseo_labs-google-keyword_overview",
         "dataforseo_labs-google-search_intent",
         "dataforseo_labs-google-domain_rank_overview",
+        "dataforseo_labs-google-bulk_traffic_estimation",
         "keywords_data-google_ads-search_volume",
         "ai_optimization-chat_gpt-llm_scraper",
     }

@@ -303,6 +303,26 @@ def test_dataforseo_labs_google_search_intent_live_small(
 
 
 # ---------------------------------------------------------------------------
+# dataforseo_labs_google_bulk_traffic_estimation
+# ---------------------------------------------------------------------------
+
+@pytest.mark.live
+def test_dataforseo_labs_google_bulk_traffic_estimation_live_small(
+    dfs_client_live, cost_tracker, seeded_domain
+):
+    ep = dfs_client_live.dataforseo_labs_google_bulk_traffic_estimation
+    df = ep.live(
+        target=["example.com", "wikipedia.org"],
+        domain=SEEDED_TEST_DOMAIN,
+        job_id=generate_job_id(),
+        upload=False,
+    )
+    assert "task_id" in df.columns
+    assert set(df["target"]) <= {"example.com", "wikipedia.org"}
+    assert (df["organic_etv"] >= 0).all()
+
+
+# ---------------------------------------------------------------------------
 # dataforseo_labs_google_domain_rank_overview
 # ---------------------------------------------------------------------------
 
