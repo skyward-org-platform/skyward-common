@@ -8,6 +8,17 @@ A version only reaches consumers when a **GitHub Release** is published. Tagging
 not publish anything (see `.github/workflows/publish.yml`, which triggers on
 `release: [published]`).
 
+## [1.7.2] - 2026-12-29
+
+Estimated organic traffic for many domains at once, for Phase 5's quality-link rule.
+
+### Added
+- **`client.dataforseo_labs_google_bulk_traffic_estimation`**: organic traffic estimate per domain (`v3/dataforseo_labs/google/bulk_traffic_estimation/live` -> `DataForSEO.dataforseo_labs-google-bulk_traffic_estimation`). Batches of 250 (a 1,000-target batch was refused on 2026-11-09); `clean_targets()` drops IPs and invalid hosts before sending.
+- Rate card entry (Labs: per task plus per target) and manifest entry for the new table.
+
+### Needs before first use
+- Create the table from the manifest entry (dry-run first); the upload path never creates tables. Re-seed `cost_estimates` with `scripts/seed_dfs_cost_estimates.py`.
+
 ## [1.7.1] - 2026-11-24
 
 New Backlinks endpoints and batch orchestration for Authority Data (referring domains, anchors, history).

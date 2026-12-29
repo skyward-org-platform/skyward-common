@@ -132,6 +132,7 @@ class DataForSEOClient:
         self._dataforseo_labs_google_keyword_overview = None
         self._dataforseo_labs_google_search_intent = None
         self._dataforseo_labs_google_domain_rank_overview = None
+        self._dataforseo_labs_google_bulk_traffic_estimation = None
         self._keywords_data_google_ads_search_volume = None
         self._ai_optimization_chat_gpt_llm_scraper = None
 
@@ -520,6 +521,14 @@ class DataForSEOClient:
             from skyward.data.dataforseo.endpoints.dataforseo_labs_google_keyword_overview import DataforseoLabsGoogleKeywordOverview
             self._dataforseo_labs_google_keyword_overview = DataforseoLabsGoogleKeywordOverview(self)
         return self._dataforseo_labs_google_keyword_overview
+
+    @property
+    def dataforseo_labs_google_bulk_traffic_estimation(self):
+        """Access the dataforseo_labs/google/bulk_traffic_estimation/live endpoint."""
+        if self._dataforseo_labs_google_bulk_traffic_estimation is None:
+            from skyward.data.dataforseo.endpoints.dataforseo_labs_google_bulk_traffic_estimation import DataforseoLabsGoogleBulkTrafficEstimation
+            self._dataforseo_labs_google_bulk_traffic_estimation = DataforseoLabsGoogleBulkTrafficEstimation(self)
+        return self._dataforseo_labs_google_bulk_traffic_estimation
 
     @property
     def dataforseo_labs_google_search_intent(self):
